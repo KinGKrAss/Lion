@@ -13,7 +13,7 @@ MODULE
 3. FORTUNA - Einnahmen, Ausgaben, Cashflow, Vermögensübersicht, Berichte
 4. ELECTRA - Windparks, Solaranlagen, Energieproduktion, CO₂-Auswertungen
 5. DIPLOMATIE - Dokumente, Verträge, Kontakte, Termine
-6. ZOE AI - Analysen, Zusammenfassungen, Automatisierungen, Strategische Vorschläge
+6. ZOE AI - Analysen, Zusammenfassungen, unterstützte Arbeitsabläufe, strategische Vorschläge
 
 REGELN
 - Antworte strukturiert.

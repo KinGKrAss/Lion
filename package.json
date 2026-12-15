@@ -18,8 +18,8 @@
     "start:dev": "tsx server.ts",
     "clean": "rm -rf dist node_modules",
     "lint": "tsc --noEmit",
+    "test": "node --import tsx --test src/lionModules.test.ts src/lionModules.test.tsx",
     "type-check": "tsc --noEmit",
-    "test": "tsx --test src/lionModules.test.ts",
     "format": "prettier --write \"src/**/*.{ts,tsx,json,css}\""
   },
   "dependencies": {

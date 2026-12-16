@@ -30,22 +30,22 @@ export default function LandingPage({ onStart }: LandingPageProps) {
       className="flex-1 overflow-auto"
     >
       {/* Hero Section */}
-      <section className="min-h-screen flex flex-col justify-center px-6 py-20 max-w-4xl mx-auto">
+      <section className="min-h-screen flex flex-col justify-center px-4 sm:px-6 py-16 sm:py-20 max-w-4xl mx-auto">
         <motion.div
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.1 }}
           className="mb-8"
         >
-          <div className="flex items-center gap-3 mb-6">
+          <div className="flex flex-wrap items-center gap-3 mb-6">
             <Crown className="w-8 h-8 text-gold-400" />
             <span className="text-sm uppercase tracking-widest font-semibold text-gold-400">Lion Core</span>
           </div>
-          <h1 className="text-6xl md:text-7xl font-serif font-bold leading-tight mb-6">
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-serif font-bold leading-tight mb-6">
             Organize Every Project with
             <span className="gold-text-gradient block mt-2">Royal Precision</span>
           </h1>
-          <p className="text-xl text-slate-300 leading-relaxed max-w-2xl mb-8">{LANDING_PAGE_COPY.heroDescription}</p>
+          <p className="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl mb-8">{LANDING_PAGE_COPY.heroDescription}</p>
           <div className="max-w-2xl rounded-2xl border border-gold-400/20 bg-gold-400/5 px-5 py-4 text-sm text-slate-200">
             <p className="font-semibold text-gold-300 mb-1">{LANDING_PAGE_COPY.capabilityNoticeTitle}</p>
             <p>{LANDING_PAGE_COPY.capabilityNoticeBody}</p>
@@ -56,17 +56,17 @@ export default function LandingPage({ onStart }: LandingPageProps) {
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.2 }}
-          className="flex flex-wrap gap-4 mb-16"
+          className="flex flex-col sm:flex-row gap-4 mb-16"
         >
           <button
             onClick={onStart}
-            className="px-8 py-4 rounded-full gold-gradient text-black font-bold text-lg hover:shadow-lg hover:shadow-gold-500/50 transition-all duration-300 transform hover:scale-105"
+            className="w-full sm:w-auto min-h-12 px-8 py-4 rounded-full gold-gradient text-black font-bold text-lg hover:shadow-lg hover:shadow-gold-500/50 transition-all duration-300 transform hover:scale-105"
           >
             Lion/Z1 starten →
           </button>
           <a
             href={LANDING_PAGE_COPY.moduleSectionHref}
-            className="px-8 py-4 rounded-full border border-white/20 text-white font-bold text-lg hover:bg-white/5 transition-colors"
+            className="w-full sm:w-auto min-h-12 px-8 py-4 rounded-full border border-white/20 text-white font-bold text-lg hover:bg-white/5 transition-colors text-center"
           >
             Module ansehen
           </a>
@@ -77,10 +77,10 @@ export default function LandingPage({ onStart }: LandingPageProps) {
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.3 }}
-          className="grid grid-cols-3 gap-4 mb-20"
+          className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-20"
         >
           <div className="p-4 rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm">
-            <p className="text-2xl font-bold text-gold-400">6</p>
+            <p className="text-2xl font-bold text-gold-400">{MODULE_DEFINITIONS.length}</p>
             <p className="text-sm text-slate-300">Module</p>
           </div>
           <div className="p-4 rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm">
@@ -95,16 +95,16 @@ export default function LandingPage({ onStart }: LandingPageProps) {
       </section>
 
       {/* Features Section */}
-      <section id={LANDING_PAGE_COPY.moduleSectionId} className="py-20 px-6 max-w-6xl mx-auto">
+      <section id={LANDING_PAGE_COPY.moduleSectionId} className="py-20 px-4 sm:px-6 max-w-6xl mx-auto">
         <motion.h2
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
-          className="text-4xl font-serif font-bold mb-12 text-center"
+          className="text-3xl sm:text-4xl font-serif font-bold mb-12 text-center"
         >
           Lion/Z1 Module
         </motion.h2>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
           {MODULE_DEFINITIONS.map((module, idx) => (
             <motion.div
               key={module.id}
@@ -114,7 +114,7 @@ export default function LandingPage({ onStart }: LandingPageProps) {
               className="p-6 rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm hover:bg-white/10 transition-colors"
             >
               <div className="text-gold-400 mb-4">{moduleIcons[module.id] ?? <Crown className="w-6 h-6" />}</div>
-              <div className="flex items-center justify-between gap-3 mb-2">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
                 <h3 className="text-xl font-bold">{module.title}</h3>
                 <span className="rounded-full border border-gold-400/30 bg-gold-400/10 px-3 py-1 text-[11px] font-semibold text-gold-300">
                   {module.status}
@@ -147,13 +147,13 @@ export default function LandingPage({ onStart }: LandingPageProps) {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 px-6 text-center">
+      <section className="py-20 px-4 sm:px-6 text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           className="max-w-2xl mx-auto"
         >
-          <h2 className="text-4xl font-serif font-bold mb-6">
+          <h2 className="text-3xl sm:text-4xl font-serif font-bold mb-6">
             Bereit für Lion/Z1?
           </h2>
           <p className="text-lg text-slate-300 mb-8">
@@ -161,7 +161,7 @@ export default function LandingPage({ onStart }: LandingPageProps) {
           </p>
           <button
             onClick={onStart}
-            className="px-8 py-4 rounded-full gold-gradient text-black font-bold text-lg hover:shadow-lg hover:shadow-gold-500/50 transition-all duration-300 transform hover:scale-105"
+            className="w-full sm:w-auto min-h-12 px-8 py-4 rounded-full gold-gradient text-black font-bold text-lg hover:shadow-lg hover:shadow-gold-500/50 transition-all duration-300 transform hover:scale-105"
           >
             System öffnen →
           </button>

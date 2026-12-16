@@ -1,5 +1,5 @@
 {
-  "name": "lingolion",
+  "name": "lion-z1",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -18,7 +18,7 @@
     "start:dev": "tsx server.ts",
     "clean": "rm -rf dist node_modules",
     "lint": "tsc --noEmit",
-    "test": "node --import tsx --test src/lionModules.test.ts src/lionModules.test.tsx",
+    "test": "tsx src/lionModules.test.ts && tsx src/lionModules.test.tsx",
     "type-check": "tsc --noEmit",
     "format": "prettier --write \"src/**/*.{ts,tsx,json,css}\""
   },

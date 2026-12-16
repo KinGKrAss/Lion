@@ -1,7 +1,13 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { LANDING_PAGE_COPY, MODULE_DEFINITIONS, PLATFORM_INTEGRATIONS, SCENARIOS } from './constants';
+import {
+  LANDING_PAGE_COPY,
+  LION_SYSTEM_PROMPT,
+  MODULE_DEFINITIONS,
+  PLATFORM_INTEGRATIONS,
+  SCENARIOS,
+} from './constants';
 
 test('module definitions stay aligned with scenarios', () => {
   assert.equal(MODULE_DEFINITIONS.length, SCENARIOS.length);
@@ -29,4 +35,11 @@ test('landing copy and luna placeholder metadata stay consistent', () => {
   assert.ok(luna);
   assert.match(luna.status, /Nicht verbunden/);
   assert.match(luna.note, /TODO:/);
+});
+
+test('AI system prompt reflects the shared module definitions', () => {
+  for (const { title, description } of MODULE_DEFINITIONS) {
+    assert.ok(LION_SYSTEM_PROMPT.includes(title));
+    assert.ok(LION_SYSTEM_PROMPT.includes(description));
+  }
 });

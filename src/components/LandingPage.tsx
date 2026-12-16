@@ -80,7 +80,7 @@ export default function LandingPage({ onStart }: LandingPageProps) {
           className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-20"
         >
           <div className="p-4 rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm">
-            <p className="text-2xl font-bold text-gold-400">6</p>
+            <p className="text-2xl font-bold text-gold-400">{MODULE_DEFINITIONS.length}</p>
             <p className="text-sm text-slate-300">Module</p>
           </div>
           <div className="p-4 rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm">

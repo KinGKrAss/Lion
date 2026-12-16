@@ -80,7 +80,7 @@ export default function LandingPage({ onStart }: LandingPageProps) {
           className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-20"
         >
           <div className="p-4 rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm">
-            <p className="text-2xl font-bold text-gold-400">6</p>
+            <p className="text-2xl font-bold text-gold-400">{MODULE_DEFINITIONS.length}</p>
             <p className="text-sm text-slate-300">Module</p>
           </div>
           <div className="p-4 rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm">
@@ -105,24 +105,24 @@ export default function LandingPage({ onStart }: LandingPageProps) {
         </motion.h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-          {MODULE_DEFINITIONS.map((feature, idx) => (
+          {MODULE_DEFINITIONS.map((module, idx) => (
             <motion.div
-              key={feature.id}
+              key={module.id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: idx * 0.1 }}
               className="p-6 rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm hover:bg-white/10 transition-colors"
             >
-              <div className="text-gold-400 mb-4">{moduleIcons[feature.id] ?? <Crown className="w-6 h-6" />}</div>
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <h3 className="text-xl font-bold">{feature.title}</h3>
+              <div className="text-gold-400 mb-4">{moduleIcons[module.id] ?? <Crown className="w-6 h-6" />}</div>
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
+                <h3 className="text-xl font-bold">{module.title}</h3>
                 <span className="rounded-full border border-gold-400/30 bg-gold-400/10 px-3 py-1 text-[11px] font-semibold text-gold-300">
-                  {feature.status}
+                  {module.status}
                 </span>
               </div>
-              <p className="text-slate-300 mb-3">{feature.description}</p>
-              <p className="text-sm text-slate-200 mb-2">{feature.capabilitySummary}</p>
-              <p className="text-xs text-slate-400">{feature.guardrail}</p>
+              <p className="text-slate-300 mb-3">{module.description}</p>
+              <p className="text-sm text-slate-200 mb-2">{module.capabilitySummary}</p>
+              <p className="text-xs text-slate-400">{module.guardrail}</p>
             </motion.div>
           ))}
         </div>
@@ -138,7 +138,7 @@ export default function LandingPage({ onStart }: LandingPageProps) {
                 className="rounded-xl border border-dashed border-white/15 bg-white/[0.03] px-5 py-4 list-none"
               >
                 <div className="flex flex-wrap items-center gap-3 mb-2">
-                  <h3 className="text-lg font-bold">{integration.title}</h3>
+                  <h4 className="text-lg font-bold">{integration.title}</h4>
                   <span className="rounded-full border border-white/15 px-3 py-1 text-[11px] tracking-wider text-slate-300">
                     {integration.status}
                   </span>

@@ -15,8 +15,12 @@
 - 🧠 **Lion/Z1-Module** für CORE, GAIA, FORTUNA, ELECTRA, DIPLOMATIE und ZOE AI
 - 📱 **Responsive Mobile-Web-UX** für Android-Browser und Touch-Bedienung
 - 💬 **Serverseitige AI-Anbindung** über das Backend; keine Gemini-Secrets im Client
-- ✅ **Verifizierter Build- und TypeScript-Prüfpfad** mit `npm run lint` (`tsc --noEmit`) und `npm run build`
+- ✅ **Verifizierter Build-, TypeScript- und Modul-Testpfad** mit `npm run lint`, `npm test` und `npm run build`
 - ⚠️ **Keine native Android-App im Repository** und derzeit **keine echte Offline-PWA**
+
+## 🧭 Module und Leitplanken
+
+Die gemeinsamen Moduldefinitionen beschreiben strukturierte Analysen und Arbeitsvorbereitung. Sie versprechen keine autonome Ausführung oder finanziellen Freigaben; FORTUNA ersetzt keine Finanzberatung und führt keine Zahlungen aus. Luna ist in dieser Repository-Version noch nicht mit einer aktiven Oberfläche oder Modulroute verbunden.
 
 ---
 
@@ -30,11 +34,12 @@
 
 ## 🧪 Build- / Teststatus
 
-Die folgenden vorhandenen Befehle wurden für diesen Stand erfolgreich ausgeführt:
+Die folgenden Befehle bilden den lokalen Prüfpfad:
 
 ```bash
 npm install
 npm run lint
+npm test
 npm run build
 ```
 

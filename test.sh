@@ -15,6 +15,17 @@ else
 fi
 echo ""
 
+# Unit tests
+echo "🧩 Running unit tests..."
+npm test
+if [ $? -eq 0 ]; then
+    echo "✅ Unit tests passed"
+else
+    echo "❌ Unit tests failed"
+    exit 1
+fi
+echo ""
+
 # Build check
 echo "🔨 Building..."
 npm run build

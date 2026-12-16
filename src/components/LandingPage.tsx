@@ -66,7 +66,7 @@ export default function LandingPage({ onStart }: LandingPageProps) {
           </button>
           <a
             href={LANDING_PAGE_COPY.moduleSectionHref}
-            className="w-full sm:w-auto min-h-12 px-8 py-4 rounded-full border border-white/20 text-white font-bold text-lg hover:bg-white/5 transition-colors text-center"
+            className="inline-flex w-full sm:w-auto min-h-12 items-center justify-center px-8 py-4 rounded-full border border-white/20 text-white font-bold text-lg hover:bg-white/5 transition-colors"
           >
             Module ansehen
           </a>
@@ -80,7 +80,7 @@ export default function LandingPage({ onStart }: LandingPageProps) {
           className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-20"
         >
           <div className="p-4 rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm">
-            <p className="text-2xl font-bold text-gold-400">6</p>
+            <p className="text-2xl font-bold text-gold-400">{MODULE_DEFINITIONS.length}</p>
             <p className="text-sm text-slate-300">Module</p>
           </div>
           <div className="p-4 rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm">
@@ -127,23 +127,28 @@ export default function LandingPage({ onStart }: LandingPageProps) {
           ))}
         </div>
 
-        <div className="mt-10 grid gap-4">
-          {PLATFORM_INTEGRATIONS.map((integration) => (
-            <div
-              key={integration.id}
-              className="rounded-xl border border-dashed border-white/15 bg-white/[0.03] px-5 py-4"
-            >
-              <div className="flex flex-wrap items-center gap-3 mb-2">
-                <h3 className="text-lg font-bold">{integration.title}</h3>
-                <span className="rounded-full border border-white/15 px-3 py-1 text-[11px] uppercase tracking-wider text-slate-300">
-                  {integration.status}
-                </span>
-              </div>
-              <p className="text-sm text-slate-300">{integration.summary}</p>
-              <p className="text-xs text-slate-400 mt-2">{integration.note}</p>
-            </div>
-          ))}
-        </div>
+        <section className="mt-10" aria-labelledby="platform-integrations-heading">
+          <h3 id="platform-integrations-heading" className="text-lg font-semibold mb-3">
+            Plattform-Integrationen
+          </h3>
+          <ul className="grid gap-4">
+            {PLATFORM_INTEGRATIONS.map((integration) => (
+              <li
+                key={integration.id}
+                className="rounded-xl border border-dashed border-white/15 bg-white/[0.03] px-5 py-4 list-none"
+              >
+                <div className="flex flex-wrap items-center gap-3 mb-2">
+                  <h4 className="text-lg font-bold">{integration.title}</h4>
+                  <span className="rounded-full border border-white/15 px-3 py-1 text-[11px] tracking-wider text-slate-300">
+                    {integration.status}
+                  </span>
+                </div>
+                <p className="text-sm text-slate-300">{integration.summary}</p>
+                <p className="text-xs text-slate-400 mt-2">{integration.note}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
       </section>
 
       {/* CTA Section */}
